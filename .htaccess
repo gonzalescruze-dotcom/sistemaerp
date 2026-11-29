@@ -1,0 +1,42 @@
+# Seguridad básica Apache
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Entrega de cabecera Authorization a PHP (webhooks Basic Auth)
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirección HTTPS
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [END,R=301]
+
+    # Front controller de Laravel
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [END]
+</IfModule>
+
+# Requerido por PWA
+<IfModule mod_mime.c>
+    AddType application/manifest+json .json
+    AddType application/manifest+json .webmanifest
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "^(sw\.js|manifest\.json|manifest\.webmanifest)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+
+    <FilesMatch "^\.env($|\.)">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+# Bloquear archivos internos expuestos
+<FilesMatch "(?i)\.(env|log|ini|bak|sql|sqlite|git)$">
+    Require all denied
+</FilesMatch>
