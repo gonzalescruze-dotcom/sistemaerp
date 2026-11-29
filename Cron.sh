@@ -1,2 +1,5 @@
-ln -s /home/tu_usuario_cpanel/amec_core/storage/app/public /home/tu_usuario_cpanel/public_html/storage
-* * * * * /usr/local/bin/php /home/tu_usuario_cpanel/amec_core/artisan schedule:run >> /dev/null 2>&1
+#!/bin/bash
+# Configurar en cPanel > Cron Jobs
+# Las rutas deben coincidir con tu instalación real.
+
+/usr/local/bin/php /home/tu_usuario_cpanel/amec_core/artisan schedule:run >> /home/tu_usuario_cpanel/amec_core/storage/logs/scheduler.log 2>&1

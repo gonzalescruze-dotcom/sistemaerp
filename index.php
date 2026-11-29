@@ -1,14 +1,24 @@
 <?php
 
+use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
-if (file_exists($maintenance = __DIR__.'/../amec_core/storage/framework/maintenance.php')) {
+$appPath = __DIR__.'/../amec_core';
+
+if (file_exists($maintenance = $appPath.'/storage/framework/maintenance.php')) {
     require $maintenance;
 }
 
-require __DIR__.'/../amec_core/vendor/autoload.php';
+require $appPath.'/vendor/autoload.php';
 
-(require_once __DIR__.'/../amec_core/bootstrap/app.php')
-    ->handleRequest(Request::capture());
+$app = require_once $appPath.'/bootstrap/app.php';
+
+$kernel = $app->make(Kernel::class);
+
+$response = $kernel->handle(
+    $request = Request::capture()
+)->send();
+
+$kernel->terminate($request, $response);

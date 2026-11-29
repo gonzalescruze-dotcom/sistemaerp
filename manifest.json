@@ -1,8 +1,9 @@
 {
   "name": "AMEC PHARMA & Amec Nutrition",
   "short_name": "AMEC Pharma",
-  "description": "Tienda oficial farmacéutica y suplementos nutricionales al por menor y mayor.",
-  "start_url": "/?utm_source=pwa_app",
+  "description": "Tienda oficial farmacéutica y suplementos nutricionales.",
+  "id": "/",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
@@ -15,27 +16,13 @@
       "src": "/icons/icon-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icons/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Amec Nutrition",
-      "short_name": "Nutrición",
-      "url": "/marca/amec-nutrition",
-      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "Pedido Rápido Mayorista",
-      "short_name": "Mayorista B2B",
-      "url": "/pedido-rapido-b2b",
-      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192" }]
     }
   ]
 }

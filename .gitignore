@@ -1,0 +1,24 @@
+# Seguridad
+.env
+.env.*
+!.env.example
+
+# Archivos temporales
+*.log
+*.cache
+.DS_Store
+Thumbs.db
+
+# Dependencias y compilados Laravel
+/vendor/
+/node_modules/
+/public/build/
+/public/hot
+
+# Laravel runtime
+/storage/*.key
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/bootstrap/cache/*
